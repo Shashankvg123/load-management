@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.DS_Store
+
+# Virtual envs
+.venv/
+venv/
+
+# Local data & artifacts
+data/
+combined_training_data.csv
+load_mgmt.db
+
+# Models (uncomment if you do NOT want to commit the model)
+# model.joblib

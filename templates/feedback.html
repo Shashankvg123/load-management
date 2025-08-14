@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Feedback</title></head>
+<body>
+  <h1>Was Today's Recommendation Helpful?</h1>
+  <form id="feedback-form">
+    <input type="hidden" name="prediction_id" value="{{ prediction_id }}">
+    <label><input type="radio" name="feedback" value="1" required> Yes</label><br>
+    <label><input type="radio" name="feedback" value="0"> No</label><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById('feedback-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      await fetch('/submit_feedback', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          prediction_id: f.prediction_id.value,
+          user_feedback: f.feedback.value
+        })
+      });
+      alert('Thanks for your feedback!');
+      window.location = '/';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Load Management</title></head>
+<body>
+  <h1>Next-Day Load Recommendation</h1>
+  <form id="load-form">
+    <label>HRV (ms): <input name="hrv" type="number" step="0.1" required></label><br>
+    <label>Sleep Hours: <input name="sleep_hours" type="number" step="0.1" required></label><br>
+    <label>Avg Heart Rate: <input name="avg_heart_rate" type="number" step="0.1" required></label><br>
+    <label>Training Duration: <input name="training_duration" type="number" step="0.1" required></label><br>
+    <label>Soreness (0–10): <input name="perceived_soreness" type="number" min="0" max="10" required></label><br>
+    <button type="submit">Get Recommendation</button>
+  </form>
+
+  <h2 id="result"></h2>
+  <script>
+    document.getElementById('load-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target;
+      const payload = {
+        hrv: f.hrv.value,
+        sleep_hours: f.sleep_hours.value,
+        avg_heart_rate: f.avg_heart_rate.value,
+        training_duration: f.training_duration.value,
+        perceived_soreness: f.perceived_soreness.value
+      };
+      const res = await fetch('/predict', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      document.getElementById('result').innerHTML =
+        `Recommendation: <strong>${json.recommended_load}</strong><br>
+         <a href="/feedback/${json.prediction_id}">Was this helpful?</a>`;
+    });
+  </script>
+</body>
+</html>
